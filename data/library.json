@@ -1,1 +1,27 @@
-{"updated": null, "skins": []}
+{
+ "updated": "2026-12-04T11:24:53Z",
+ "skins": [
+  {
+   "issue": 1,
+   "url": "https://github.com/lAstronautl/Weapon-Editor/issues/1",
+   "ru": "Военные преступления",
+   "author": "Astrolaris",
+   "login": "lAstronautl",
+   "description": "Крутой военный скин с пасхалкой если он на лектере",
+   "likes": 0,
+   "created": "2026-12-04T11:24:41Z",
+   "glsl": "",
+   "wrap": {
+    "pattern": "Splatter",
+    "primary": "#4A5A3A",
+    "secondary": "#2A3220",
+    "tertiary": "#2A3220",
+    "brightness": 1.78,
+    "patternScale": 2.751,
+    "detail": 1.25,
+    "flatten": 1,
+    "id": "WarCrimes"
+   }
+  }
+ ]
+}
