@@ -1,1 +1,49 @@
-{"updated": null, "skins": []}
+{
+ "updated": "2026-12-04T11:28:43Z",
+ "skins": [
+  {
+   "issue": 1,
+   "url": "https://github.com/lAstronautl/Weapon-Editor/issues/1",
+   "ru": "Военные преступления",
+   "author": "Astrolaris",
+   "login": "lAstronautl",
+   "description": "Крутой военный скин с пасхалкой если он на лектере",
+   "likes": 0,
+   "created": "2026-12-04T11:24:41Z",
+   "glsl": "",
+   "wrap": {
+    "pattern": "Splatter",
+    "primary": "#4A5A3A",
+    "secondary": "#2A3220",
+    "tertiary": "#2A3220",
+    "brightness": 1.78,
+    "patternScale": 2.751,
+    "detail": 1.25,
+    "flatten": 1,
+    "id": "WarCrimes"
+   }
+  },
+  {
+   "issue": 2,
+   "url": "https://github.com/lAstronautl/Weapon-Editor/issues/2",
+   "ru": "Туманность",
+   "author": "Astrolaris",
+   "login": "lAstronautl",
+   "description": "Туманный скин",
+   "likes": 0,
+   "created": "2026-12-04T11:28:31Z",
+   "glsl": "// Свой узор. Возвращает цвет корпуса в точке, яркость и объём спрайта шейдер добавит сам.\n// pix   — координаты в пикселях спрайта (уже с учётом «Масштаба» и «Детализации»)\n// local — 0..1 по кадру: x вправо (к стволу), y вниз\n// l     — яркость исходного пикселя 0..1,  t — время в секундах\n// glow  — доля «светящегося» цвета 0..1 (не темнеет в тенях)\n// Доступно: primary, secondary, tertiary, wrapHash(vec2), wrapNoise(vec2), wrapFbm(vec2), wrapHsv2Rgb(h, s, v)\nvec3 customPattern(vec2 pix, vec2 local, float l, float t, inout float glow)\n{\n    float n = wrapFbm(pix / 6.0 + vec2(t * 0.15, 0.0));\n    float band = smoothstep(0.42, 0.5, fract(n * 3.0 + local.x));\n    glow = band * 0.6;\n    return mix(primary, mix(secondary, tertiary, local.x), band);\n}",
+   "wrap": {
+    "pattern": "Custom",
+    "primary": "#451B47",
+    "secondary": "#DACE11",
+    "tertiary": "#ACE7E3",
+    "brightness": 1.78,
+    "patternScale": 2.751,
+    "detail": 1.25,
+    "flatten": 1,
+    "id": "Nebula"
+   }
+  }
+ ]
+}
