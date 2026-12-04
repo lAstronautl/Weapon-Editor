@@ -124,4 +124,6 @@ a.btn.primary { color: var(--accent-ink); }
 .card .desc { margin: 4px 0 0; font-size: 13px; color: var(--fg); overflow-wrap: anywhere; }
 .card .acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .card .likes { font-variant-numeric: tabular-nums; margin-right: auto; font-weight: 600; }
+.card .like { font-variant-numeric: tabular-nums; margin-right: auto; font-weight: 600; min-width: 4.5em; }
+.card .like[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .status { color: var(--muted); margin: 12px 0; }
