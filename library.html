@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Библиотека скинов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Unbounded:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<!-- _Horizon: разметка библиотеки скинов (собирается weapon_wrap_site.py) -->
+<div class="top">
+  <h1>Библиотека скинов</h1>
+  <nav class="nav" aria-label="Разделы"><a href="index.html">Каталог</a><a href="editor.html">Редактор</a><a href="library.html" aria-current=page>Библиотека</a></nav>
+  <span class="grow"></span>
+  <a class="btn primary" id="submit" href="#" target="_blank" rel="noopener">Выложить свой</a>
+</div>
+<main class="lib">
+  <div class="lib-head">
+    <h2>Скины от игроков</h2>
+    <p>Соберите обёртку в редакторе и нажмите «Выложить в библиотеку»: откроется форма на GitHub. Лайк — это 👍 на странице скина. Популярные скины могут попасть в игру.</p>
+  </div>
+  <div class="lib-controls">
+    <input id="q" type="search" placeholder="Поиск: название, автор, узор" aria-label="Поиск скинов">
+    <select id="sort" aria-label="Сортировка"><option value="top">Популярные</option><option value="new">Новые</option></select>
+    <select id="gun" aria-label="Оружие для превью"></select>
+    <label class="check"><input type="checkbox" id="anco"> оружие АнКо</label>
+  </div>
+  <p class="status" id="status" role="status"></p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<script>
+(async () => {
+  const json = p => fetch(p).then(r => { if (!r.ok) throw new Error(p + ': ' + r.status); return r.json(); });
+  try {
+    const [meta, official, shader, config] = await Promise.all([json('data/meta.json'), json('data/official.json'),
+      fetch('assets/shader.glsl').then(r => r.text()), json('data/config.json').catch(() => ({}))]);
+    window.WRAP_DATA = { ...meta, official, shader, config };
+    for (const src of ["assets/wrap-gl.js", "assets/library.js"]) await new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => fail(new Error(src)); document.body.append(s); });
+  } catch (e) {
+    const p = document.createElement('p'); p.className = 'err'; p.style.padding = '16px';
+    p.textContent = 'Не удалось загрузить данные страницы (' + e.message + '). Откройте сайт через веб-сервер, а не как файл.';
+    document.body.prepend(p);
+  }
+})();
+</script>
+</body>
+</html>
