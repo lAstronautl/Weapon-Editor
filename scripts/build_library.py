@@ -202,7 +202,7 @@ def report(issue, ok, errors, digest):
     """Метка и один комментарий бота на версию issue (повторно не пишет, если содержимое не менялось)."""
     labels = {lb["name"] for lb in issue.get("labels", [])}
     want, drop = ("skin-ok", "skin-invalid") if ok else ("skin-invalid", "skin-ok")
-    text = (f"{MARK} {digest} -->\n" + ("✅ Скин принят и появится в библиотеке в течение пары минут. Лайк — 👍 на этой странице."
+    text = (f"{MARK} {digest} -->\n" + ("✅ Скин принят и появится в библиотеке в течение пары минут."
             if ok else "❌ Скин не прошёл проверку:\n\n" + "\n".join(f"- {e}" for e in errors) +
             "\n\nИсправьте описание issue (✏️ → Edit) — бот проверит снова."))
     if DRY:
