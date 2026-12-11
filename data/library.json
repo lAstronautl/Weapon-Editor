@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T11:28:43Z",
+ "updated": "2026-12-11T12:50:14Z",
  "skins": [
   {
    "issue": 1,
@@ -43,6 +43,28 @@
     "detail": 1.25,
     "flatten": 1,
     "id": "Nebula"
+   }
+  },
+  {
+   "issue": 3,
+   "url": "https://github.com/lAstronautl/Weapon-Editor/issues/3",
+   "ru": "Фрагмент Брони | Споры",
+   "author": "Amirya",
+   "login": "AmirMafioznik",
+   "description": "Скин споры",
+   "likes": 0,
+   "created": "2026-12-11T12:50:00Z",
+   "glsl": "",
+   "wrap": {
+    "pattern": "Ink",
+    "primary": "#543A37",
+    "secondary": "#543A37",
+    "tertiary": "#815044",
+    "strength": 1,
+    "brightness": 0.75,
+    "patternScale": 0.3192,
+    "flatten": 0.15,
+    "id": "Spore"
    }
   }
  ]
